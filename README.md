@@ -18,6 +18,9 @@ Live page: https://abhishekgola1.github.io/all-work-redesign/
 - Added open jobs per person, busiest first. Click a name to see their work.
 - Jobs are sorted by due date, then priority.
 
+**Removed**
+- No job information was removed, because each field can matter when acting on a job. Less urgent content is hidden or grouped instead.
+
 **Hidden, not removed**
 - Done jobs are behind a Show button.
 - Each group shows 15 jobs, with Show all for the rest.
