@@ -53,6 +53,41 @@ function renderRow(item, today) {
 }
 
 let showDone = false;
+const filters = { quick: "", client: "", owner: "" };
+
+const isOpen = (i) => i.status !== "done";
+const QUICK = [
+  { key: "late", label: "Late", test: (i, today) => isOpen(i) && i.due < today },
+  { key: "today", label: "Due today", test: (i, today) => isOpen(i) && i.due === today },
+  { key: "blocked", label: "Blocked", test: (i) => i.status === "blocked" },
+  { key: "review", label: "Waiting on client", test: (i) => i.status === "client_review" },
+];
+
+function renderPage(items, today) {
+  // Summary counts follow the client and person filters.
+  const scoped = items.filter((i) =>
+    (!filters.client || i.client === filters.client) &&
+    (!filters.owner || i.owners.includes(filters.owner)));
+  const quick = QUICK.find((q) => q.key === filters.quick);
+  const visible = quick ? scoped.filter((i) => quick.test(i, today)) : scoped;
+
+  document.getElementById("summary").innerHTML = QUICK.map((q) => `
+    <button type="button" class="card ${q.key}" data-filter="quick" data-value="${q.key}" aria-pressed="${filters.quick === q.key}">
+      <strong>${scoped.filter((i) => q.test(i, today)).length}</strong>${q.label}
+    </button>`).join("");
+
+  // Open jobs per person, busiest first.
+  const load = {};
+  items.filter(isOpen)
+    .filter((i) => !filters.client || i.client === filters.client)
+    .forEach((i) => i.owners.forEach((o) => (load[o] = (load[o] || 0) + 1)));
+  document.getElementById("people").innerHTML = "<span>Open jobs per person:</span>" + Object.entries(load)
+    .sort((a, b) => b[1] - a[1])
+    .map(([o, n]) => `<button type="button" class="chip" data-filter="owner" data-value="${escapeHtml(o)}" aria-pressed="${filters.owner === o}">${escapeHtml(o)} ${n}</button>`)
+    .join("");
+
+  renderTable(visible, today);
+}
 
 function renderTable(items, today) {
   const sorted = [...items].sort(
@@ -69,7 +104,7 @@ function renderTable(items, today) {
     return `
       <tr class="group ${group.key}"><th colspan="9">${group.title} (${list.length}) ${toggle}</th></tr>
       ${hidden ? "" : list.map((i) => renderRow(i, today)).join("")}`;
-  }).join("");
+  }).join("") || `<tr><td colspan="9">No jobs match these filters.</td></tr>`;
 
   document.getElementById("toggle-done")?.addEventListener("click", () => {
     showDone = !showDone;
@@ -86,7 +121,24 @@ async function main() {
   document.getElementById("client-links").innerHTML = clients
     .map((c) => `<a class="nav-link" href="#">${escapeHtml(c)}</a>`)
     .join("");
-  renderTable(items, today);
+  const select = document.getElementById("client-filter");
+  select.innerHTML = `<option value="">All clients</option>` +
+    clients.map((c) => `<option>${escapeHtml(c)}</option>`).join("");
+  select.addEventListener("change", () => {
+    filters.client = select.value;
+    renderPage(items, today);
+  });
+
+  // One listener for every count card and person button. Click again to clear.
+  document.querySelector(".main").addEventListener("click", (e) => {
+    const button = e.target.closest("[data-filter]");
+    if (!button) return;
+    const { filter, value } = button.dataset;
+    filters[filter] = filters[filter] === value ? "" : value;
+    renderPage(items, today);
+  });
+
+  renderPage(items, today);
 }
 
 main();

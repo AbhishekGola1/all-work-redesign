@@ -173,3 +173,22 @@ h1 {
 .work-table tr.group.attention th { color: var(--overdue); border-color: var(--overdue); }
 .group button { margin-left: 8px; cursor: pointer; }
 .status.blocked { color: var(--overdue); }
+
+
+/* Summary and filters */
+.summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+.card, .chip, select, .group button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--sidebar);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.card { padding: 12px; text-align: left; }
+.card strong { display: block; font: 400 32px/1.1 var(--serif); }
+.card.late strong, .card.blocked strong { color: var(--overdue); }
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.people { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip, select { padding: 5px 10px; }
+[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
