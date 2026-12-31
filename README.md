@@ -1,9 +1,35 @@
 ## My design notes
 
+Live page: https://abhishekgola1.github.io/all-work-redesign/
+
 ### The 3 questions at 10 am
 1. What is late or due today?
 2. What is stuck, and is it waiting on us or on the client?
 3. Who has too much work right now?
+
+### What I changed and why
+**Grouped**
+- Needs our attention: blocked, late or due today. This is what we act on first.
+- Waiting on client: everything in client review, including late items, because the next move is theirs.
+- Coming up and Done.
+
+**Moved**
+- Added four counts at the top (late, due today, blocked, waiting on client). Click one to filter.
+- Added open jobs per person, busiest first. Click a name to see their work.
+- Jobs are sorted by due date, then priority.
+
+**Hidden, not removed**
+- Done jobs are behind a Show button.
+- Each group shows 15 jobs, with Show all for the rest.
+- On screens up to 1100px wide, the sidebar is hidden and each job becomes a card.
+
+No data fields were added.
+
+### States
+Use the Preview links: normal, empty, overloaded (5x the data).
+
+### How I used AI
+I used Claude to read the brief, suggest the questions and layout, and draft the code. I set up the project, applied the changes step by step, tested the page in my browser and pushed each stage to GitHub.
 
 # Frontend assignment: "What do I do first?"
 
