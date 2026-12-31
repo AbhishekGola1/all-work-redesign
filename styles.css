@@ -192,3 +192,22 @@ h1 {
 .people { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .chip, select { padding: 5px 10px; }
 [aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+
+
+/* Dark theme follows the device setting */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #1b1a17;
+    --sidebar: #25231f;
+    --rule: #3a372f;
+    --ink: #f0ede2;
+    --ink-soft: #c4bfb0;
+    --muted: #9d978a;
+    --faint: #857f72;
+    --accent: #e0a060;
+    --todo: #a8a294;
+    --done: #93b47a;
+    --overdue: #ff7b6b;
+  }
+}
