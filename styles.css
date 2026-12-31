@@ -211,3 +211,19 @@ h1 {
     --overdue: #ff7b6b;
   }
 }
+
+
+/* Phone, tablet, small laptop: each job becomes a small card */
+@media (max-width: 1100px) {
+  body { display: block; }
+  .sidebar { display: none; }
+  .main { padding: 16px; }
+  h1 { font-size: 32px; }
+  .summary { grid-template-columns: repeat(2, 1fr); }
+  .work-table, .work-table tbody, .work-table tr, .work-table th { display: block; }
+  .work-table thead { display: none; }
+  .work-table tr:not(.group) { display: flex; flex-wrap: wrap; gap: 2px 10px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .work-table td { padding: 0; border: 0; }
+  .work-table td.title { order: -1; width: 100%; padding: 0; font-size: 15px; }
+  .due { font-style: normal; }
+}
