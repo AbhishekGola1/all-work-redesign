@@ -227,3 +227,11 @@ h1 {
   .work-table td.title { order: -1; width: 100%; padding: 0; font-size: 15px; }
   .due { font-style: normal; }
 }
+
+
+/* Empty and overloaded states */
+.states { margin: 0 0 12px; color: var(--muted); }
+.states a { color: var(--ink-soft); margin-right: 8px; }
+.states a[aria-current] { color: var(--ink); font-weight: 500; }
+.empty { text-align: center; padding: 60px 16px; color: var(--ink-soft); }
+.more { font: inherit; color: var(--ink); background: var(--sidebar); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
