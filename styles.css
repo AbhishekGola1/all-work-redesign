@@ -161,3 +161,15 @@ h1 {
   text-align: right;
 }
 .due.is-overdue { color: var(--overdue); }
+
+
+/* Groups */
+.work-table tr.group th {
+  padding: 28px 0 8px;
+  font-size: 13px;
+  color: var(--ink);
+  border-bottom: 2px solid var(--ink);
+}
+.work-table tr.group.attention th { color: var(--overdue); border-color: var(--overdue); }
+.group button { margin-left: 8px; cursor: pointer; }
+.status.blocked { color: var(--overdue); }
