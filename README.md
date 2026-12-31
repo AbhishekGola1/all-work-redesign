@@ -1,3 +1,10 @@
+## My design notes
+
+### The 3 questions at 10 am
+1. What is late or due today?
+2. What is stuck, and is it waiting on us or on the client?
+3. Who has too much work right now?
+
 # Frontend assignment: "What do I do first?"
 
 This repo is a working copy of one screen from a production studio's work tracker: **All work**, a list of 50 jobs across 5 clients. Every item has the same visual weight, so the late and blocked work hides among the rest.
